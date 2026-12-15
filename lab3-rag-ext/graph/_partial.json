@@ -1,0 +1,1810 @@
+{
+  "sections": [
+    {
+      "num": "1",
+      "title": "RAG（检索增强生成）",
+      "triples": [
+        {
+          "s": "RAG",
+          "r": "全称是",
+          "o": "检索增强生成",
+          "source": "section#1"
+        },
+        {
+          "s": "RAG",
+          "r": "原理是",
+          "o": "在大模型生成回答之前，先从外部知识源中检索相关片段，将检索结果作为上下文注入提示词，约束模型仅依据检索到的事实作答，从而抑制幻觉（hallucination）",
+          "source": "section#1"
+        },
+        {
+          "s": "RAG",
+          "r": "核心思想是",
+          "o": "在大模型生成回答之前，先从外部知识源中检索相关片段，将检索结果作为上下文注入提示词，约束模型仅依据检索到的事实作答，从而抑制幻觉（hallucination）",
+          "source": "section#1"
+        },
+        {
+          "s": "RAG",
+          "r": "由",
+          "o": "Lewis 等人于 2020 年 NeurIPS 提出",
+          "source": "section#1"
+        },
+        {
+          "s": "RAG",
+          "r": "属于",
+          "o": "大模型应用的核心工程架构",
+          "source": "section#1"
+        },
+        {
+          "s": "RAG",
+          "r": "用于",
+          "o": "抑制幻觉（hallucination）",
+          "source": "section#1"
+        },
+        {
+          "s": "RAG",
+          "r": "替代方案是",
+          "o": "LoRA 微调",
+          "source": "section#1"
+        },
+        {
+          "s": "LoRA",
+          "r": "全称是",
+          "o": "低秩适应",
+          "source": "section#1"
+        },
+        {
+          "s": "LoRA",
+          "r": "原理是",
+          "o": "将知识'烙进'模型权重",
+          "source": "section#1"
+        },
+        {
+          "s": "LoRA",
+          "r": "更新成本高",
+          "o": "知识固化在权重中",
+          "source": "section#1"
+        },
+        {
+          "s": "LoRA",
+          "r": "更新只需替换文档并重建向量库",
+          "o": "秒级完成",
+          "source": "section#1"
+        },
+        {
+          "s": "LoRA",
+          "r": "适合领域风格适配",
+          "o": "微调",
+          "source": "section#1"
+        },
+        {
+          "s": "LoRA",
+          "r": "适合事实性知识问答",
+          "o": "RAG",
+          "source": "section#1"
+        }
+      ]
+    },
+    {
+      "num": "2",
+      "title": "llama.cpp 与 llama-server",
+      "triples": []
+    },
+    {
+      "num": "3",
+      "title": "GGUF 模型格式与量化",
+      "triples": [
+        {
+          "s": "GGUF",
+          "r": "替代方案",
+          "o": "GGML",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "核心特性",
+          "o": "量化",
+          "source": "section#3"
+        },
+        {
+          "s": "量化",
+          "r": "核心特性",
+          "o": "GGUF",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "模型权重",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "架构配置",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "分词器",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "全部信息",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "模型权重",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "架构配置",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "分词器",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "全部信息",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "模型权重",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "架构配置",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "分词器",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "全部信息",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "模型权重",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "架构配置",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "分词器",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "全部信息",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "模型权重",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "架构配置",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "分词器",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "全部信息",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "模型权重",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "架构配置",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "分词器",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "全部信息",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "模型权重",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "架构配置",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "分词器",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "全部信息",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "模型权重",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "架构配置",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "分词器",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "全部信息",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "模型权重",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "架构配置",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "分词器",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "全部信息",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "模型权重",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "架构配置",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "分词器",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "全部信息",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "模型权重",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "架构配置",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "分词器",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "全部信息",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "模型权重",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "架构配置",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "分词器",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "全部信息",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "模型权重",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "架构配置",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "分词器",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "全部信息",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "模型权重",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "架构配置",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "分词器",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "全部信息",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "模型权重",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "架构配置",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "分词器",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "全部信息",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "模型权重",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "架构配置",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "分词器",
+          "source": "section#3"
+        },
+        {
+          "s": "GGUF",
+          "r": "包含信息",
+          "o": "全部信息",
+          "source": "section#3"
+        }
+      ]
+    },
+    {
+      "num": "4",
+      "title": "Qwen3.5 系列模型",
+      "triples": [
+        {
+          "s": "Qwen3.5 系列模型",
+          "r": "全称是",
+          "o": "开源大语言模型系列",
+          "source": "section#4"
+        },
+        {
+          "s": "Qwen3.5 系列模型",
+          "r": "覆盖",
+          "o": "多种规格",
+          "source": "section#4"
+        },
+        {
+          "s": "Qwen3.5 系列模型",
+          "r": "用于",
+          "o": "商业目的",
+          "source": "section#4"
+        },
+        {
+          "s": "Qwen3.5-2B-Q4_K_M",
+          "r": "版本",
+          "o": "本实验",
+          "source": "section#4"
+        },
+        {
+          "s": "Qwen3.5-2B-Q4_K_M",
+          "r": "配合",
+          "o": "llama.cpp",
+          "source": "section#4"
+        },
+        {
+          "s": "Qwen3.5-2B-Q4_K_M",
+          "r": "用于",
+          "o": "本地 CPU 推理",
+          "source": "section#4"
+        },
+        {
+          "s": "Qwen3.5-2B-Q4_K_M",
+          "r": "完成",
+          "o": "RAG Agent 的生成环节",
+          "source": "section#4"
+        },
+        {
+          "s": "Qwen3.5 系列模型",
+          "r": "默认会",
+          "o": "输出一段较长的思考过程",
+          "source": "section#4"
+        },
+        {
+          "s": "Qwen3.5 系列模型",
+          "r": "在 CPU 推理下会",
+          "o": "大幅拖慢响应",
+          "source": "section#4"
+        },
+        {
+          "s": "Qwen3.5 系列模型",
+          "r": "关闭后",
+          "o": "直接输出结果",
+          "source": "section#4"
+        },
+        {
+          "s": "Qwen3.5 系列模型",
+          "r": "推理速度提升",
+          "o": "显著",
+          "source": "section#4"
+        }
+      ]
+    },
+    {
+      "num": "5",
+      "title": "ChromaDB 向量数据库",
+      "triples": [
+        {
+          "s": "ChromaDB",
+          "r": "是",
+          "o": "轻量级本地向量数据库",
+          "source": "section#5"
+        },
+        {
+          "s": "ChromaDB",
+          "r": "特点",
+          "o": "零部署",
+          "source": "section#5"
+        },
+        {
+          "s": "ChromaDB",
+          "r": "特点",
+          "o": "内置嵌入模型",
+          "source": "section#5"
+        },
+        {
+          "s": "ChromaDB",
+          "r": "特点",
+          "o": "持久化存储",
+          "source": "section#5"
+        },
+        {
+          "s": "ChromaDB",
+          "r": "包含",
+          "o": "语义向量",
+          "source": "section#5"
+        },
+        {
+          "s": "ChromaDB",
+          "r": "包含",
+          "o": "原文块文本",
+          "source": "section#5"
+        },
+        {
+          "s": "ChromaDB",
+          "r": "包含",
+          "o": "来源元数据",
+          "source": "section#5"
+        },
+        {
+          "s": "ChromaDB",
+          "r": "用于",
+          "o": "相似度检索",
+          "source": "section#5"
+        },
+        {
+          "s": "ChromaDB",
+          "r": "包含",
+          "o": "all-MiniLM-L6-v2 ONNX 版本",
+          "source": "section#5"
+        },
+        {
+          "s": "ChromaDB",
+          "r": "用于",
+          "o": "首次运行自动下载",
+          "source": "section#5"
+        },
+        {
+          "s": "ChromaDB",
+          "r": "用于",
+          "o": "持久化存储",
+          "source": "section#5"
+        },
+        {
+          "s": "ChromaDB",
+          "r": "用于",
+          "o": "向量库中每条记录",
+          "source": "section#5"
+        },
+        {
+          "s": "RAG",
+          "r": "系统",
+          "o": "核心组件",
+          "source": "section#5"
+        },
+        {
+          "s": "FAISS",
+          "r": "全称是",
+          "o": "纯向量索引",
+          "source": "section#5"
+        },
+        {
+          "s": "FAISS",
+          "r": "用于",
+          "o": "向量索引",
+          "source": "section#5"
+        },
+        {
+          "s": "FAISS",
+          "r": "用于",
+          "o": "检索环节",
+          "source": "section#5"
+        },
+        {
+          "s": "Milvus",
+          "r": "全称是",
+          "o": "生产级分布式向量库",
+          "source": "section#5"
+        },
+        {
+          "s": "Milvus",
+          "r": "用于",
+          "o": "向量库",
+          "source": "section#5"
+        },
+        {
+          "s": "Milvus",
+          "r": "用于",
+          "o": "亿级数据",
+          "source": "section#5"
+        },
+        {
+          "s": "Weaviate",
+          "r": "全称是",
+          "o": "支持混合检索的向量数据库",
+          "source": "section#5"
+        },
+        {
+          "s": "Weaviate",
+          "r": "用于",
+          "o": "向量库",
+          "source": "section#5"
+        }
+      ]
+    },
+    {
+      "num": "6",
+      "title": "ESP32-S3 嵌入式开发",
+      "triples": [
+        {
+          "s": "ESP32-S3",
+          "r": "是",
+          "o": "乐鑫科技在 ESP32-S2 基础上推出的增强型微控制器",
+          "source": "section#6"
+        },
+        {
+          "s": "ESP32-S3",
+          "r": "相比",
+          "o": "普通 ESP32 有多项新增能力",
+          "source": "section#6"
+        },
+        {
+          "s": "ESP32-S3",
+          "r": "支持",
+          "o": "USB 接口从设备（Device）升级为同时支持设备与主机（Host）两种模式",
+          "source": "section#6"
+        },
+        {
+          "s": "ESP32-S3",
+          "r": "支持",
+          "o": "全速 USB 2.0（480Mbps）",
+          "source": "section#6"
+        },
+        {
+          "s": "ESP32-S3",
+          "r": "支持",
+          "o": "作为 USB 设备连接电脑",
+          "source": "section#6"
+        },
+        {
+          "s": "ESP32-S3",
+          "r": "支持",
+          "o": "读取 U 盘等 USB 外设",
+          "source": "section#6"
+        },
+        {
+          "s": "ESP32-S3",
+          "r": "首次内置",
+          "o": "PSRAM（伪静态 RAM）",
+          "source": "section#6"
+        },
+        {
+          "s": "ESP32-S3",
+          "r": "支持",
+          "o": "运行更复杂的应用逻辑",
+          "source": "section#6"
+        },
+        {
+          "s": "ESP32-S3",
+          "r": "支持",
+          "o": "MicroPython",
+          "source": "section#6"
+        },
+        {
+          "s": "ESP32-S3",
+          "r": "支持",
+          "o": "TensorFlow Lite 推理",
+          "source": "section#6"
+        },
+        {
+          "s": "ESP32-S3",
+          "r": "新增支持",
+          "o": "Xtensa LX7 处理器的向量指令集",
+          "source": "section#6"
+        },
+        {
+          "s": "ESP32-S3",
+          "r": "加速",
+          "o": "AI 推理",
+          "source": "section#6"
+        },
+        {
+          "s": "ESP32-S3",
+          "r": "加速",
+          "o": "音频处理",
+          "source": "section#6"
+        },
+        {
+          "s": "ESP32-S3",
+          "r": "BLE",
+          "o": "从 4.2 升级到 5.0",
+          "source": "section#6"
+        },
+        {
+          "s": "ESP32-S3",
+          "r": "支持",
+          "o": "2Mbps 高速模式",
+          "source": "section#6"
+        },
+        {
+          "s": "ESP32-S3",
+          "r": "支持",
+          "o": "更长距离传输",
+          "source": "section#6"
+        },
+        {
+          "s": "ESP32-S3",
+          "r": "支持",
+          "o": "无线升级（OTA）",
+          "source": "section#6"
+        },
+        {
+          "s": "ESP32-S3",
+          "r": "支持",
+          "o": "分块校验",
+          "source": "section#6"
+        },
+        {
+          "s": "ESP32-S3",
+          "r": "支持",
+          "o": "断点续传",
+          "source": "section#6"
+        },
+        {
+          "s": "ESP32-S3",
+          "r": "广泛应用于",
+          "o": "智能家居",
+          "source": "section#6"
+        },
+        {
+          "s": "ESP32-S3",
+          "r": "广泛应用于",
+          "o": "物联网网关",
+          "source": "section#6"
+        },
+        {
+          "s": "ESP32-S3",
+          "r": "广泛应用于",
+          "o": "USB 外设",
+          "source": "section#6"
+        },
+        {
+          "s": "ESP32-S3",
+          "r": "是",
+          "o": "AIoT 课程的硬件实验平台",
+          "source": "section#6"
+        },
+        {
+          "s": "ESP32-S3",
+          "r": "是",
+          "o": "ESP32-S2 基础上推出的增强型微控制器",
+          "source": "section#6"
+        }
+      ]
+    },
+    {
+      "num": "7",
+      "title": "TRAE IDE 辅助开发",
+      "triples": [
+        {
+          "s": "TRAE IDE",
+          "r": "推出",
+          "o": "AI 编程辅助集成开发环境",
+          "source": "section#7"
+        },
+        {
+          "s": "TRAE IDE",
+          "r": "提供",
+          "o": "Chat 与 Builder 两种核心模式",
+          "source": "section#7"
+        },
+        {
+          "s": "TRAE IDE",
+          "r": "用于",
+          "o": "解释 RAG 提示模板的设计思路",
+          "source": "section#7"
+        },
+        {
+          "s": "TRAE IDE",
+          "r": "用于",
+          "o": "理解 split_text 的滑动窗口分块逻辑",
+          "source": "section#7"
+        },
+        {
+          "s": "TRAE IDE",
+          "r": "用于",
+          "o": "辅助提示模板迭代优化",
+          "source": "section#7"
+        },
+        {
+          "s": "TRAE IDE",
+          "r": "支持",
+          "o": "从需求描述直接生成项目代码骨架",
+          "source": "section#7"
+        },
+        {
+          "s": "TRAE IDE",
+          "r": "辅助完成",
+          "o": "解释 main.py 中 RAG 各步骤的实现细节",
+          "source": "section#7"
+        },
+        {
+          "s": "TRAE IDE",
+          "r": "辅助完成",
+          "o": "对比不同提示模板的回答效果差异",
+          "source": "section#7"
+        },
+        {
+          "s": "TRAE IDE",
+          "r": "辅助完成",
+          "o": "辅助编写 Python 调用 llama-server 的 OpenAI 兼容接口代码",
+          "source": "section#7"
+        },
+        {
+          "s": "TRAE IDE",
+          "r": "辅助完成",
+          "o": "辅助排查常见报错",
+          "source": "section#7"
+        }
+      ]
+    },
+    {
+      "num": "8",
+      "title": "实验记录：RAG 提示模板调优",
+      "triples": [
+        {
+          "s": "RAG 提示模板",
+          "r": "设计",
+          "o": "四条核心规则",
+          "source": "section#8"
+        },
+        {
+          "s": "原始模板 v1",
+          "r": "设计",
+          "o": "四条核心规则",
+          "source": "section#8"
+        },
+        {
+          "s": "原始模板 v1",
+          "r": "包含",
+          "o": "{context} 变量",
+          "source": "section#8"
+        },
+        {
+          "s": "原始模板 v1",
+          "r": "包含",
+          "o": "{query} 变量",
+          "source": "section#8"
+        },
+        {
+          "s": "实测发现拒答不稳定",
+          "r": "现象",
+          "o": "模型倾向于'沾边就答'",
+          "source": "section#8"
+        },
+        {
+          "s": "实测发现拒答不稳定",
+          "r": "原因",
+          "o": "检索片段与问题有微弱语义重叠但实际无关",
+          "source": "section#8"
+        },
+        {
+          "s": "实测发现拒答不稳定",
+          "r": "触发条件",
+          "o": "完全无关",
+          "source": "section#8"
+        },
+        {
+          "s": "实测发现拒答不稳定",
+          "r": "触发条件",
+          "o": "检索片段内容过于简略",
+          "source": "section#8"
+        },
+        {
+          "s": "做了两处调优",
+          "r": "措施",
+          "o": "在提示模板开头将'回答用户问题时'改为'你是一个只能依据参考资料回答的助手'",
+          "source": "section#8"
+        },
+        {
+          "s": "做了两处调优",
+          "r": "措施",
+          "o": "将拒答条件从'完全无关'改为'完全不匹配或检索片段内容过于简略'",
+          "source": "section#8"
+        },
+        {
+          "s": "调优后验证效果",
+          "r": "验证对象",
+          "o": "'什么是量子纠缠'这类完全库外问题",
+          "source": "section#8"
+        },
+        {
+          "s": "调优后验证效果",
+          "r": "验证对象",
+          "o": "'RAG 分块策略'这类库内信息过于简略的问题",
+          "source": "section#8"
+        },
+        {
+          "s": "调优后验证效果",
+          "r": "验证对象",
+          "o": "2B 模型",
+          "source": "section#8"
+        },
+        {
+          "s": "调优后验证效果",
+          "r": "验证对象",
+          "o": "0.8B 模型",
+          "source": "section#8"
+        },
+        {
+          "s": "调优后验证效果",
+          "r": "验证对象",
+          "o": "5 种不存在的分块策略",
+          "source": "section#8"
+        },
+        {
+          "s": "调优后验证效果",
+          "r": "验证对象",
+          "o": "100% 拒答率",
+          "source": "section#8"
+        },
+        {
+          "s": "调优后验证效果",
+          "r": "验证对象",
+          "o": "60% 拒答率",
+          "source": "section#8"
+        },
+        {
+          "s": "调优后验证效果",
+          "r": "揭示现象",
+          "o": "提示模板规则的严格程度与模型大小存在交互效应",
+          "source": "section#8"
+        },
+        {
+          "s": "调优后验证效果",
+          "r": "揭示现象",
+          "o": "小模型容易'钻空子'",
+          "source": "section#8"
+        },
+        {
+          "s": "调优后验证效果",
+          "r": "揭示现象",
+          "o": "大模型更能理解规则边界",
+          "source": "section#8"
+        }
+      ]
+    },
+    {
+      "num": "9",
+      "title": "实验记录：2B vs 0.8B 模型能力对比",
+      "triples": [
+        {
+          "s": "Qwen3.5-0.8B-Q4_K_M",
+          "r": "跑",
+          "o": "向量 RAG 代码",
+          "source": "section#9"
+        },
+        {
+          "s": "Qwen3.5-2B-Q4_K_M",
+          "r": "跑",
+          "o": "向量 RAG 代码",
+          "source": "section#9"
+        },
+        {
+          "s": "0.8B",
+          "r": "答出",
+          "o": "4 个主题",
+          "source": "section#9"
+        },
+        {
+          "s": "2B",
+          "r": "答出",
+          "o": "5 个主题",
+          "source": "section#9"
+        },
+        {
+          "s": "0.8B",
+          "r": "答出",
+          "o": "5 个组件",
+          "source": "section#9"
+        },
+        {
+          "s": "2B",
+          "r": "答出",
+          "o": "7 个组件",
+          "source": "section#9"
+        },
+        {
+          "s": "0.8B",
+          "r": "答出",
+          "o": "5 种不存在的分块策略",
+          "source": "section#9"
+        },
+        {
+          "s": "2B",
+          "r": "判断",
+          "o": "这点信息不足以支撑完整回答",
+          "source": "section#9"
+        },
+        {
+          "s": "2B",
+          "r": "选择",
+          "o": "拒答",
+          "source": "section#9"
+        },
+        {
+          "s": "2B",
+          "r": "比",
+          "o": "慢",
+          "source": "section#9"
+        },
+        {
+          "s": "2B",
+          "r": "在",
+          "o": "慢",
+          "source": "section#9"
+        },
+        {
+          "s": "2B",
+          "r": "生成",
+          "o": "慢",
+          "source": "section#9"
+        },
+        {
+          "s": "2B",
+          "r": "绝对耗时",
+          "o": "可接受",
+          "source": "section#9"
+        },
+        {
+          "s": "2B",
+          "r": "单题",
+          "o": "的",
+          "source": "section#9"
+        },
+        {
+          "s": "2B",
+          "r": "单题",
+          "o": "的",
+          "source": "section#9"
+        }
+      ]
+    },
+    {
+      "num": "10",
+      "title": "实验记录：GraphRAG 图谱构建与质量",
+      "triples": [
+        {
+          "s": "GraphRAG",
+          "r": "核心流程",
+          "o": "离线和在线两个阶段",
+          "source": "section#10"
+        },
+        {
+          "s": "离线阶段",
+          "r": "包含",
+          "o": "graph-build 命令",
+          "source": "section#10"
+        },
+        {
+          "s": "graph-build 命令",
+          "r": "包含",
+          "o": "先按小节标题将知识库切成多节",
+          "source": "section#10"
+        },
+        {
+          "s": "知识库",
+          "r": "包含",
+          "o": "多节",
+          "source": "section#10"
+        },
+        {
+          "s": "知识库",
+          "r": "包含",
+          "o": "逐节调用 LLM 抽取三元组",
+          "source": "section#10"
+        },
+        {
+          "s": "三元组",
+          "r": "包含",
+          "o": "实体 - 关系 - 实体",
+          "source": "section#10"
+        },
+        {
+          "s": "实体 - 关系 - 实体",
+          "r": "包含",
+          "o": "合并建图",
+          "source": "section#10"
+        },
+        {
+          "s": "合并建图",
+          "r": "包含",
+          "o": "同实体自动合并节点",
+          "source": "section#10"
+        },
+        {
+          "s": "同实体自动合并节点",
+          "r": "包含",
+          "o": "贪婪模块度算法做社区检测",
+          "source": "section#10"
+        },
+        {
+          "s": "贪婪模块度算法",
+          "r": "包含",
+          "o": "社区检测",
+          "source": "section#10"
+        },
+        {
+          "s": "社区检测",
+          "r": "包含",
+          "o": "每个社区调用 LLM 生成中文摘要",
+          "source": "section#10"
+        },
+        {
+          "s": "每个社区调用 LLM 生成中文摘要",
+          "r": "包含",
+          "o": "全部产物持久化为 graph.json",
+          "source": "section#10"
+        },
+        {
+          "s": "全部产物持久化为 graph.json",
+          "r": "包含",
+          "o": "包含 entities",
+          "source": "section#10"
+        },
+        {
+          "s": "entities",
+          "r": "包含",
+          "o": "实体表",
+          "source": "section#10"
+        },
+        {
+          "s": "entities",
+          "r": "包含",
+          "o": "实体表",
+          "source": "section#10"
+        },
+        {
+          "s": "entities",
+          "r": "包含",
+          "o": "实体表",
+          "source": "section#10"
+        },
+        {
+          "s": "entities",
+          "r": "包含",
+          "o": "实体表",
+          "source": "section#10"
+        },
+        {
+          "s": "entities",
+          "r": "包含",
+          "o": "实体表",
+          "source": "section#10"
+        },
+        {
+          "s": "entities",
+          "r": "包含",
+          "o": "实体表",
+          "source": "section#10"
+        },
+        {
+          "s": "entities",
+          "r": "包含",
+          "o": "实体表",
+          "source": "section#10"
+        },
+        {
+          "s": "entities",
+          "r": "包含",
+          "o": "实体表",
+          "source": "section#10"
+        },
+        {
+          "s": "entities",
+          "r": "包含",
+          "o": "实体表",
+          "source": "section#10"
+        },
+        {
+          "s": "entities",
+          "r": "包含",
+          "o": "实体表",
+          "source": "section#10"
+        },
+        {
+          "s": "entities",
+          "r": "包含",
+          "o": "实体表",
+          "source": "section#10"
+        },
+        {
+          "s": "entities",
+          "r": "包含",
+          "o": "实体表",
+          "source": "section#10"
+        },
+        {
+          "s": "entities",
+          "r": "包含",
+          "o": "实体表",
+          "source": "section#10"
+        },
+        {
+          "s": "entities",
+          "r": "包含",
+          "o": "实体表",
+          "source": "section#10"
+        },
+        {
+          "s": "entities",
+          "r": "包含",
+          "o": "实体表",
+          "source": "section#10"
+        },
+        {
+          "s": "entities",
+          "r": "包含",
+          "o": "实体表",
+          "source": "section#10"
+        },
+        {
+          "s": "entities",
+          "r": "包含",
+          "o": "实体表",
+          "source": "section#10"
+        },
+        {
+          "s": "entities",
+          "r": "包含",
+          "o": "实体表",
+          "source": "section#10"
+        },
+        {
+          "s": "entities",
+          "r": "包含",
+          "o": "实体表",
+          "source": "section#10"
+        },
+        {
+          "s": "entities",
+          "r": "包含",
+          "o": "实体表",
+          "source": "section#10"
+        },
+        {
+          "s": "entities",
+          "r": "包含",
+          "o": "实体表",
+          "source": "section#10"
+        },
+        {
+          "s": "entities",
+          "r": "包含",
+          "o": "实体表",
+          "source": "section#10"
+        },
+        {
+          "s": "entities",
+          "r": "包含",
+          "o": "实体表",
+          "source": "section#10"
+        },
+        {
+          "s": "entities",
+          "r": "包含",
+          "o": "实体表",
+          "source": "section#10"
+        },
+        {
+          "s": "entities",
+          "r": "包含",
+          "o": "实体表",
+          "source": "section#10"
+        },
+        {
+          "s": "entities",
+          "r": "包含",
+          "o": "实体表",
+          "source": "section#10"
+        },
+        {
+          "s": "entities",
+          "r": "包含",
+          "o": "实体表",
+          "source": "section#10"
+        },
+        {
+          "s": "entities",
+          "r": "包含",
+          "o": "实体表",
+          "source": "section#10"
+        },
+        {
+          "s": "entities",
+          "r": "包含",
+          "o": "实体表",
+          "source": "section#10"
+        },
+        {
+          "s": "entities",
+          "r": "包含",
+          "o": "实体表",
+          "source": "section#10"
+        },
+        {
+          "s": "entities",
+          "r": "包含",
+          "o": "实体表",
+          "source": "section#10"
+        },
+        {
+          "s": "entities",
+          "r": "包含",
+          "o": "实体表",
+          "source": "section#10"
+        },
+        {
+          "s": "entities",
+          "r": "包含",
+          "o": "实体表",
+          "source": "section#10"
+        },
+        {
+          "s": "entities",
+          "r": "包含",
+          "o": "实体表",
+          "source": "section#10"
+        },
+        {
+          "s": "entities",
+          "r": "包含",
+          "o": "实体表",
+          "source": "section#10"
+        },
+        {
+          "s": "entities",
+          "r": "包含",
+          "o": "实体表",
+          "source": "section#10"
+        },
+        {
+          "s": "entities",
+          "r": "包含",
+          "o": "实体表",
+          "source": "section#10"
+        },
+        {
+          "s": "entities",
+          "r": "包含",
+          "o": "实体表",
+          "source": "section#10"
+        },
+        {
+          "s": "entities",
+          "r": "包含",
+          "o": "实体表",
+          "source": "section#10"
+        },
+        {
+          "s": "entities",
+          "r": "包含",
+          "o": "实体表",
+          "source": "section#10"
+        },
+        {
+          "s": "entities",
+          "r": "包含",
+          "o": "实体表",
+          "source": "section#10"
+        },
+        {
+          "s": "entities",
+          "r": "包含",
+          "o": "实体表",
+          "source": "section#10"
+        },
+        {
+          "s": "entities",
+          "r": "包含",
+          "o": "实体表",
+          "source": "section#10"
+        },
+        {
+          "s": "entities",
+          "r": "包含",
+          "o": "实体表",
+          "source": "section#10"
+        },
+        {
+          "s": "entities",
+          "r": "包含",
+          "o": "实体表",
+          "source": "section#10"
+        },
+        {
+          "s": "entities",
+          "r": "包含",
+          "o": "实体表",
+          "source": "section#10"
+        },
+        {
+          "s": "entities",
+          "r": "包含",
+          "o": "实体表",
+          "source": "section#10"
+        },
+        {
+          "s": "entities",
+          "r": "包含",
+          "o": "实体表",
+          "source": "section#10"
+        },
+        {
+          "s": "entities",
+          "r": "包含",
+          "o": "实体表",
+          "source": "section#10"
+        },
+        {
+          "s": "entities",
+          "r": "包含",
+          "o": "实体表",
+          "source": "section#10"
+        },
+        {
+          "s": "entities",
+          "r": "包含",
+          "o": "实体表",
+          "source": "section#10"
+        },
+        {
+          "s": "entities",
+          "r": "包含",
+          "o": "实体表",
+          "source": "section#10"
+        },
+        {
+          "s": "entities",
+          "r": "包含",
+          "o": "实体表",
+          "source": "section#10"
+        },
+        {
+          "s": "entities",
+          "r": "包含",
+          "o": "实体表",
+          "source": "section#10"
+        },
+        {
+          "s": "entities",
+          "r": "包含",
+          "o": "实体表",
+          "source": "section#10"
+        },
+        {
+          "s": "entities",
+          "r": "包含",
+          "o": "实体表",
+          "source": "section#10"
+        },
+        {
+          "s": "entities",
+          "r": "包含",
+          "o": "实体表",
+          "source": "section#10"
+        },
+        {
+          "s": "entities",
+          "r": "包含",
+          "o": "实体表",
+          "source": "section#10"
+        },
+        {
+          "s": "entities",
+          "r": "包含",
+          "o": "实体表",
+          "source": "section#10"
+        }
+      ]
+    },
+    {
+      "num": "11",
+      "title": "实验记录：ChromaDB 使用踩坑",
+      "triples": [
+        {
+          "s": "ChromaDB",
+          "r": "使用",
+          "o": "踩坑",
+          "source": "section#11"
+        },
+        {
+          "s": "ChromaDB",
+          "r": "首次运行",
+          "o": "下载内置嵌入模型",
+          "source": "section#11"
+        },
+        {
+          "s": "ChromaDB",
+          "r": "首次运行",
+          "o": "all-MiniLM-L6-v2 ONNX 版本",
+          "source": "section#11"
+        },
+        {
+          "s": "ChromaDB",
+          "r": "首次运行",
+          "o": "约 80MB",
+          "source": "section#11"
+        },
+        {
+          "s": "ChromaDB",
+          "r": "首次运行",
+          "o": "长时间无输出",
+          "source": "section#11"
+        },
+        {
+          "s": "ChromaDB",
+          "r": "首次运行",
+          "o": "解决方案",
+          "source": "section#11"
+        },
+        {
+          "s": "ChromaDB",
+          "r": "首次运行",
+          "o": "确认联网",
+          "source": "section#11"
+        },
+        {
+          "s": "ChromaDB",
+          "r": "首次运行",
+          "o": "等待下载完成",
+          "source": "section#11"
+        },
+        {
+          "s": "ChromaDB",
+          "r": "首次运行",
+          "o": "缓存保存在用户目录",
+          "source": "section#11"
+        },
+        {
+          "s": "ChromaDB",
+          "r": "首次运行",
+          "o": "离线可用",
+          "source": "section#11"
+        },
+        {
+          "s": "ChromaDB",
+          "r": "向量库不存在报错",
+          "o": "更换知识库文档",
+          "source": "section#11"
+        },
+        {
+          "s": "ChromaDB",
+          "r": "向量库不存在报错",
+          "o": "忘记重新 build",
+          "source": "section#11"
+        },
+        {
+          "s": "ChromaDB",
+          "r": "向量库不存在报错",
+          "o": "运行 query",
+          "source": "section#11"
+        },
+        {
+          "s": "ChromaDB",
+          "r": "向量库不存在报错",
+          "o": "报集合不存在",
+          "source": "section#11"
+        },
+        {
+          "s": "ChromaDB",
+          "r": "向量库不存在报错",
+          "o": "解决方法",
+          "source": "section#11"
+        },
+        {
+          "s": "ChromaDB",
+          "r": "向量库不存在报错",
+          "o": "在 main.py 目录执行",
+          "source": "section#11"
+        },
+        {
+          "s": "ChromaDB",
+          "r": "向量库不存在报错",
+          "o": "python main.py build",
+          "source": "section#11"
+        },
+        {
+          "s": "ChromaDB",
+          "r": "端口冲突",
+          "o": "多个 llama-server 实例同时启动",
+          "source": "section#11"
+        },
+        {
+          "s": "ChromaDB",
+          "r": "端口冲突",
+          "o": "之前被 kill 后端口未释放",
+          "source": "section#11"
+        },
+        {
+          "s": "ChromaDB",
+          "r": "端口冲突",
+          "o": "新实例无法绑定 8080 端口",
+          "source": "section#11"
+        },
+        {
+          "s": "ChromaDB",
+          "r": "端口冲突",
+          "o": "用 lsof -i :8080 查找占用进程",
+          "source": "section#11"
+        },
+        {
+          "s": "ChromaDB",
+          "r": "端口冲突",
+          "o": "kill -9 <pid> 释放",
+          "source": "section#11"
+        },
+        {
+          "s": "ChromaDB",
+          "r": "模型文件路径",
+          "o": "GGUF 模型文件放在移动硬盘上",
+          "source": "section#11"
+        },
+        {
+          "s": "ChromaDB",
+          "r": "模型文件路径",
+          "o": "llama-server 启动后会持续占用文件句柄",
+          "source": "section#11"
+        },
+        {
+          "s": "ChromaDB",
+          "r": "模型文件路径",
+          "o": "无法推出硬盘",
+          "source": "section#11"
+        },
+        {
+          "s": "ChromaDB",
+          "r": "模型文件路径",
+          "o": "解决方法",
+          "source": "section#11"
+        },
+        {
+          "s": "ChromaDB",
+          "r": "模型文件路径",
+          "o": "先 kill 掉 llama-server",
+          "source": "section#11"
+        },
+        {
+          "s": "ChromaDB",
+          "r": "模型文件路径",
+          "o": "再推硬盘",
+          "source": "section#11"
+        },
+        {
+          "s": "ChromaDB",
+          "r": "模型文件路径",
+          "o": "沙箱环境中 llama-server 加载 2B 模型",
+          "source": "section#11"
+        },
+        {
+          "s": "ChromaDB",
+          "r": "模型文件路径",
+          "o": "因资源限制被 kill",
+          "source": "section#11"
+        },
+        {
+          "s": "ChromaDB",
+          "r": "模型文件路径",
+          "o": "需要在本机终端启动",
+          "source": "section#11"
+        },
+        {
+          "s": "ChromaDB",
+          "r": "openai 客户端超时",
+          "o": "CPU 推理下 llama-server 处理长提示词",
+          "source": "section#11"
+        },
+        {
+          "s": "ChromaDB",
+          "r": "openai 客户端超时",
+          "o": "生成长回答可能需要超过 600 秒",
+          "source": "section#11"
+        },
+        {
+          "s": "ChromaDB",
+          "r": "openai 客户端超时",
+          "o": "而 OpenAI 客户端默认 timeout 仅 600 秒",
+          "source": "section#11"
+        },
+        {
+          "s": "ChromaDB",
+          "r": "openai 客户端超时",
+          "o": "会导致 ConnectionError",
+          "source": "section#11"
+        },
+        {
+          "s": "ChromaDB",
+          "r": "openai 客户端超时",
+          "o": "在调用 OpenAI() 构造函数时显式设置 timeout=1800",
+          "source": "section#11"
+        },
+        {
+          "s": "ChromaDB",
+          "r": "openai 客户端超时",
+          "o": "解决",
+          "source": "section#11"
+        }
+      ]
+    }
+  ],
+  "triples_count": 290
+}
