@@ -1,0 +1,30 @@
+# ChromaDB 向量库（可重建）
+lab3-rag/chroma_db/
+lab3-rag/chroma-cache-local/
+lab3-rag-ext/graph/
+
+# 大模型文件（不入库，用户自行下载）
+*.gguf
+*.bin
+*.safetensors
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+.env
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# 临时文件
+/tmp/
+*.tmp
+draft_*_folder/
+*.docx
+*.pdf
